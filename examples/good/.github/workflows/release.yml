@@ -1,0 +1,36 @@
+name: Release
+on:
+  push:
+    tags: ['v*']
+permissions:
+  contents: write
+  id-token: write
+  attestations: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build pinned artifact
+        run: |
+          npm ci
+          npm test
+          tar -czf app-v1.2.3-linux-amd64.tar.gz dist
+          sha256sum app-v1.2.3-linux-amd64.tar.gz > checksums.sha256
+      - name: Generate SBOM
+        run: syft packages dir:. -o spdx-json=sbom.spdx.json
+      - name: Attest build provenance
+        uses: actions/attest-build-provenance@v2
+        with:
+          subject-path: app-v1.2.3-linux-amd64.tar.gz
+      - name: Sign artifact
+        run: cosign sign-blob --yes app-v1.2.3-linux-amd64.tar.gz --output-signature app-v1.2.3.sig
+      - uses: actions/upload-artifact@v4
+        with:
+          name: provenance-evidence
+          retention-days: 90
+          path: |
+            app-v1.2.3-linux-amd64.tar.gz
+            app-v1.2.3.sig
+            checksums.sha256
+            sbom.spdx.json

@@ -1,0 +1,16 @@
+{
+  "name": "provenance-doctor",
+  "version": "0.1.0",
+  "description": "Audit repositories for build provenance, SLSA attestations, trusted publishing, signing, verification commands, and release supply-chain trust signals.",
+  "type": "module",
+  "bin": { "provenance-doctor": "./bin/provenance-doctor.js" },
+  "scripts": {
+    "test": "node --test",
+    "check": "node --test && node bin/provenance-doctor.js examples/good --profile strict --fail-on-warning && sh -c 'node bin/provenance-doctor.js examples/bad --fail-on-error >/tmp/provenance-bad.txt; test $? -eq 1'"
+  },
+  "keywords": ["provenance", "slsa", "attestation", "sigstore", "cosign", "trusted-publishing", "cli"],
+  "author": "funnyhcat-dotcom",
+  "license": "MIT",
+  "engines": { "node": ">=18" },
+  "files": ["bin", "src", "examples", "docs", "README.md", "LICENSE"]
+}

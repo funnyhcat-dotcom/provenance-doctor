@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <rect width="1200" height="630" fill="#101827"/>
+  <circle cx="1035" cy="120" r="210" fill="#f59e0b" opacity="0.24"/>
+  <circle cx="140" cy="545" r="230" fill="#10b981" opacity="0.17"/>
+  <text x="74" y="212" fill="#f8fafc" font-family="Arial, sans-serif" font-size="66" font-weight="700">provenance-doctor</text>
+  <text x="78" y="306" fill="#fde68a" font-family="Arial, sans-serif" font-size="34">Rollback, smoke tests, monitoring, owner</text>
+  <text x="78" y="396" fill="#cbd5e1" font-family="Arial, sans-serif" font-size="30">Make production releases boring again</text>
+  <rect x="78" y="468" width="555" height="64" rx="18" fill="#10b981"/>
+  <text x="108" y="510" fill="#052e16" font-family="Arial, sans-serif" font-size="29" font-weight="700">npx provenance-doctor</text>
+</svg>
